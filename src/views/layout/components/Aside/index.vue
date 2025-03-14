@@ -77,4 +77,3 @@ const { menuCollapse } = toRefs(useSettingsStore())
   }
 }
 </style>
-

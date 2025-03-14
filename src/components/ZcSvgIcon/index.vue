@@ -25,4 +25,3 @@ const symbolId = computed(() => `#icon-${props.name}`)
     <use :xlink:href="symbolId" />
   </svg>
 </template>
-

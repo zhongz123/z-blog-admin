@@ -8,4 +8,3 @@
 </template>
 
 <style scoped></style>
-

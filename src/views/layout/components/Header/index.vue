@@ -22,4 +22,3 @@ import Collapse from './components/Collapse.vue'
   padding: 0 20px;
 }
 </style>
-

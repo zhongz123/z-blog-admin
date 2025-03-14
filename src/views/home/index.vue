@@ -7,4 +7,3 @@ import Layout from '@/views/layout/index.vue'
 </template>
 
 <style scoped></style>
-

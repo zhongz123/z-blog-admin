@@ -25,4 +25,3 @@ const handleToggle = () => {
   cursor: pointer;
 }
 </style>
-

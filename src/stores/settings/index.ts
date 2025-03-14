@@ -7,4 +7,3 @@ export const useSettingsStore = defineStore('settings', {
   }),
   actions: {}
 })
-

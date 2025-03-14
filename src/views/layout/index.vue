@@ -32,4 +32,3 @@ import Header from './components/Header/index.vue'
   }
 }
 </style>
-

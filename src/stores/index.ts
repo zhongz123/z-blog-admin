@@ -14,4 +14,3 @@ export function setupStore(app: App<Element>) {
 }
 
 export default pinia
-
