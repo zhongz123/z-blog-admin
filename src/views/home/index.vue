@@ -1,9 +1,7 @@
-<script setup lang="ts">
-import Layout from '@/views/layout/index.vue'
-</script>
+<script setup lang="ts"></script>
 
 <template>
-  <div><Layout /></div>
+  <div>Hello World</div>
 </template>
 
 <style scoped></style>

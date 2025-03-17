@@ -1,15 +1,19 @@
 <script setup lang="ts">
-import Aside from './components/Aside/index.vue'
 import Header from './components/Header/index.vue'
+import Menu from './components/Menu/index.vue'
 </script>
 
 <template>
   <div class="common-layout">
     <el-container>
-      <el-aside><Aside /></el-aside>
+      <el-Menu>
+        <Menu />
+      </el-Menu>
       <el-container>
-        <el-header><Header /></el-header>
-        <el-main></el-main>
+        <el-header>
+          <Header />
+        </el-header>
+        <el-main><RouterView /></el-main>
       </el-container>
     </el-container>
   </div>
@@ -22,7 +26,7 @@ import Header from './components/Header/index.vue'
   .el-container {
     height: 100%;
 
-    .el-aside {
+    .el-Menu {
       width: auto;
     }
 

@@ -11,6 +11,11 @@ export default defineConfig({
   plugins: [
     vue(),
     AutoImport({
+      imports: ['vue', '@vueuse/core'],
+      dts: path.resolve(__dirname, './src/types/auto-import.d.ts'),
+      eslintrc: {
+        enabled: true
+      },
       resolvers: [ElementPlusResolver()]
     }),
     Components({
