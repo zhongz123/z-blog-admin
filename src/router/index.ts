@@ -16,31 +16,6 @@ const menusRoutes: Array<RouteRecordRaw> = [
       title: '主页'
     },
     component: import('@/views/home/index.vue')
-  },
-  {
-    path: '/menus',
-    name: 'Menus',
-    meta: {
-      title: '菜单'
-    },
-    children: [
-      {
-        path: '/menus1',
-        name: 'Menus1',
-        meta: {
-          title: '子菜单1'
-        },
-        component: import('@/views/menus/menu1/index.vue')
-      },
-      {
-        path: '/menus2',
-        name: 'Menus2',
-        meta: {
-          title: '子菜单2'
-        },
-        component: import('@/views/menus/menu2/index.vue')
-      }
-    ]
   }
 ]
 
