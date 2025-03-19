@@ -28,4 +28,3 @@ const handleLoginOut = () => {
   cursor: pointer;
 }
 </style>
-
