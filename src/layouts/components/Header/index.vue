@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Avatar from './components/Avatar.vue'
 import Collapse from './components/Collapse.vue'
 </script>
 
@@ -7,7 +8,9 @@ import Collapse from './components/Collapse.vue'
     <div class="left-panel">
       <Collapse />
     </div>
-    <div class="right-panel"></div>
+    <div class="right-panel">
+      <Avatar />
+    </div>
   </div>
 </template>
 

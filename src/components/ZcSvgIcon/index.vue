@@ -21,7 +21,7 @@ const symbolId = computed(() => `#icon-${props.name}`)
 </script>
 
 <template>
-  <svg aria-hidden="true" :fill="color" :style="'width:' + size + ';height:' + size">
+  <svg aria-hidden="true" :style="'width:' + size + ';height:' + size + ';fill:' + color">
     <use :xlink:href="symbolId" />
   </svg>
 </template>

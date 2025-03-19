@@ -1,43 +1,17 @@
 <script setup lang="ts">
 import { useSettingsStore } from '@/stores/settings'
 import { Lock, User } from '@element-plus/icons-vue'
-import type { FormInstance, FormRules } from 'element-plus'
-
-const { systemTitle } = toRefs(useSettingsStore())
 
 interface FormData {
   username: string
   password: string
 }
-const formRef = ref<FormInstance>()
 const formData = ref<FormData>({
   username: '',
   password: ''
 })
-const formRules = reactive<FormRules>({
-  username: [
-    { required: true, message: '请输入用户名', trigger: 'blur' },
-    { min: 3, max: 10, message: '长度在 3 到 10 个字符', trigger: 'blur' }
-  ],
-  password: [
-    { required: true, message: '请输入密码', trigger: 'blur' },
-    { min: 6, max: 20, message: '长度在 6 到 20 个字符', trigger: 'blur' }
-  ]
-})
 
-const handleReset = () => {
-  formRef.value?.resetFields()
-}
-const handleLogin = async (formEl: FormInstance | undefined) => {
-  if (!formEl) return
-  await formEl.validate((valid, fields) => {
-    if (valid) {
-      console.log('submit!')
-    } else {
-      console.log('error submit!', fields)
-    }
-  })
-}
+const { systemTitle } = toRefs(useSettingsStore())
 </script>
 
 <template>
@@ -47,13 +21,13 @@ const handleLogin = async (formEl: FormInstance | undefined) => {
         <zc-svg-icon name="bg-cover" size="850px" />
       </el-col>
       <el-col :span="8" class="col-right">
-        <el-card class="login-form">
+        <el-card class="login-form" shadow="hover">
           <div class="system-title">
             <zc-svg-icon name="logo" size="50px" />
             <span>{{ systemTitle }}</span>
           </div>
-          <el-form ref="formRef" :rules="formRules" :model="formData">
-            <el-form-item prop="username">
+          <el-form ref="form" :model="formData" label-width="80px">
+            <el-form-item label="用户名：">
               <el-input
                 :prefix-icon="User"
                 v-model="formData.username"
@@ -61,7 +35,7 @@ const handleLogin = async (formEl: FormInstance | undefined) => {
                 clearable
               ></el-input>
             </el-form-item>
-            <el-form-item prop="password">
+            <el-form-item label="密码：">
               <el-input
                 :prefix-icon="Lock"
                 v-model="formData.password"
@@ -69,12 +43,11 @@ const handleLogin = async (formEl: FormInstance | undefined) => {
                 type="password"
                 show-password
                 clearable
-                style="width: 100%"
               ></el-input>
             </el-form-item>
             <el-form-item class="login-btn">
-              <el-button type="primary" @click="handleLogin(formRef)">登录</el-button>
-              <el-button @click="handleReset">重置</el-button>
+              <el-button type="primary" class="submit-btn">登录</el-button>
+              <el-button class="reset-btn">重置</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -89,17 +62,18 @@ const handleLogin = async (formEl: FormInstance | undefined) => {
   height: 100%;
   min-width: 1280px;
   min-height: 680px;
-  background-color: rgba(240, 248, 255, 0.425);
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
 
   .el-row {
     height: 100%;
 
     .col-left {
-      // border-right: 1px solid var(--el-border-color);
       box-shadow: var(--el-box-shadow-lighter);
       display: flex;
       align-items: center;
       justify-content: center;
+      background-color: #fff;
+      border-radius: 0 8px 8px 0;
     }
 
     .col-right {
@@ -110,21 +84,43 @@ const handleLogin = async (formEl: FormInstance | undefined) => {
 
       .login-form {
         width: 450px;
-        padding: 0 20px;
+        border-radius: 8px;
+        padding: 20px;
+        transition: all 0.3s ease;
+
+        &:hover {
+          transform: translateY(-5px);
+        }
 
         .system-title {
           width: 100%;
-          font-size: 36px;
-          font-weight: bold;
-          margin: 20px 0 30px;
+          font-size: 32px;
+          font-weight: 600;
+          margin: 20px 0 40px;
           display: flex;
           align-items: center;
           justify-content: center;
-          gap: 10px;
+          gap: 15px;
+          color: var(--el-color-primary);
+          letter-spacing: 1px;
         }
 
         .el-input {
           height: 42px;
+          margin-bottom: 5px;
+
+          :deep(.el-input__wrapper) {
+            box-shadow: 0 0 0 1px #dcdfe6 inset;
+            transition: all 0.2s ease;
+
+            &:hover {
+              box-shadow: 0 0 0 1px var(--el-color-primary) inset;
+            }
+
+            &.is-focus {
+              box-shadow: 0 0 0 1px var(--el-color-primary) inset;
+            }
+          }
         }
       }
     }
@@ -133,10 +129,28 @@ const handleLogin = async (formEl: FormInstance | undefined) => {
 
 .login-btn {
   width: 100%;
-  margin-top: 30px;
+  margin-top: 40px;
   :deep(.el-form-item__content) {
     display: flex;
     justify-content: flex-end;
+    gap: 15px;
+
+    .submit-btn,
+    .reset-btn {
+      width: 120px;
+      height: 42px;
+      transition: all 0.3s ease;
+
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+    }
+
+    .submit-btn {
+      font-weight: 600;
+      letter-spacing: 2px;
+    }
   }
 }
 </style>

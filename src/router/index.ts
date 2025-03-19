@@ -1,3 +1,4 @@
+import Layout from '@/layouts/index.vue'
 import { createRouter, createWebHashHistory, RouteRecordRaw } from 'vue-router'
 
 const baseRoutes: Array<RouteRecordRaw> = [
@@ -11,11 +12,50 @@ const baseRoutes: Array<RouteRecordRaw> = [
 const menusRoutes: Array<RouteRecordRaw> = [
   {
     path: '/',
-    name: 'Home',
+    name: 'HomeMenu',
+    component: Layout,
+    redirect: '/home',
     meta: {
-      title: '主页'
+      title: '首页',
+      icons: 'home'
     },
-    component: import('@/views/home/index.vue')
+    children: [
+      {
+        path: '/home',
+        component: () => import('@/views/home/home/index.vue'),
+        name: 'Home',
+        meta: { title: '首页', icons: 'home' }
+      },
+      {
+        path: '/board',
+        component: () => import('@/views/home/board/index.vue'),
+        name: 'Board',
+        meta: { title: '看板', icons: 'board' }
+      }
+    ]
+  },
+  {
+    path: '/component',
+    name: 'ComponentMenu',
+    component: Layout,
+    meta: {
+      title: '组件',
+      icons: 'component'
+    },
+    children: [
+      {
+        path: '/table',
+        component: () => import('@/views/component/table/index.vue'),
+        name: 'Table',
+        meta: { title: '表格', icons: 'component-table' }
+      },
+      {
+        path: '/form',
+        component: () => import('@/views/component/form/index.vue'),
+        name: 'Form',
+        meta: { title: '表单', icons: 'component-form' }
+      }
+    ]
   }
 ]
 

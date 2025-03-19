@@ -1,7 +1,8 @@
 <script setup lang="ts"></script>
 
 <template>
-  <div>Hello World</div>
+  <div>Hello board</div>
 </template>
 
 <style scoped></style>
+
