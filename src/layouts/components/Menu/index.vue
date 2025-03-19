@@ -77,6 +77,7 @@ const { menuCollapse, systemTitle } = toRefs(useSettingsStore())
 
     .el-menu-item.is-active {
       background-color: var(--el-menu-hover-bg-color);
+      color: var(--el-menu-text-color);
     }
   }
 }
