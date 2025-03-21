@@ -1,17 +1,48 @@
 <script setup lang="ts">
+import { loginApi } from '@/api'
 import { useSettingsStore } from '@/stores/settings'
 import { Lock, User } from '@element-plus/icons-vue'
+import { type FormInstance, type FormRules } from 'element-plus'
+import { useRouter } from 'vue-router'
+
+const { systemTitle } = toRefs(useSettingsStore())
 
 interface FormData {
   username: string
   password: string
 }
 const formData = ref<FormData>({
-  username: '',
-  password: ''
+  username: 'admin',
+  password: '123456'
+})
+const formRef = ref<FormInstance>()
+const formRules = reactive<FormRules>({
+  username: [
+    { required: true, message: '请输入用户名', trigger: 'blur' },
+    { min: 3, max: 10, message: '长度在 3 到 10 个字符', trigger: 'blur' }
+  ],
+  password: [
+    { required: true, message: '请输入密码', trigger: 'blur' },
+    { min: 6, max: 20, message: '长度在 6 到 20 个字符', trigger: 'blur' }
+  ]
 })
 
-const { systemTitle } = toRefs(useSettingsStore())
+const handleReset = () => {
+  formRef.value?.resetFields()
+}
+
+const router = useRouter()
+const handleLogin = async (formEl: FormInstance | undefined) => {
+  if (!formEl) return
+  await formEl.validate(async valid => {
+    if (valid) {
+      await loginApi(formData.value).then(res => {
+        console.log(res)
+      })
+      router.push('/')
+    }
+  })
+}
 </script>
 
 <template>
@@ -26,8 +57,8 @@ const { systemTitle } = toRefs(useSettingsStore())
             <zc-svg-icon name="logo" size="50px" />
             <span>{{ systemTitle }}</span>
           </div>
-          <el-form ref="form" :model="formData" label-width="80px">
-            <el-form-item label="用户名：">
+          <el-form ref="formRef" :rules="formRules" :model="formData">
+            <el-form-item prop="username">
               <el-input
                 :prefix-icon="User"
                 v-model="formData.username"
@@ -35,7 +66,7 @@ const { systemTitle } = toRefs(useSettingsStore())
                 clearable
               ></el-input>
             </el-form-item>
-            <el-form-item label="密码：">
+            <el-form-item prop="password">
               <el-input
                 :prefix-icon="Lock"
                 v-model="formData.password"
@@ -46,8 +77,10 @@ const { systemTitle } = toRefs(useSettingsStore())
               ></el-input>
             </el-form-item>
             <el-form-item class="login-btn">
-              <el-button type="primary" class="submit-btn">登录</el-button>
-              <el-button class="reset-btn">重置</el-button>
+              <el-button type="primary" class="submit-btn" @click="handleLogin(formRef)"
+                >登录</el-button
+              >
+              <el-button class="reset-btn" @click="handleReset">重置</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -62,7 +95,7 @@ const { systemTitle } = toRefs(useSettingsStore())
   height: 100%;
   min-width: 1280px;
   min-height: 680px;
-  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  background: linear-gradient(135deg, #f5f7fa 0%, #dde2e9 100%);
 
   .el-row {
     height: 100%;
@@ -108,19 +141,6 @@ const { systemTitle } = toRefs(useSettingsStore())
         .el-input {
           height: 42px;
           margin-bottom: 5px;
-
-          :deep(.el-input__wrapper) {
-            box-shadow: 0 0 0 1px #dcdfe6 inset;
-            transition: all 0.2s ease;
-
-            &:hover {
-              box-shadow: 0 0 0 1px var(--el-color-primary) inset;
-            }
-
-            &.is-focus {
-              box-shadow: 0 0 0 1px var(--el-color-primary) inset;
-            }
-          }
         }
       }
     }

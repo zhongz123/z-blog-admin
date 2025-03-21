@@ -1,6 +1,6 @@
-import vuePlugin from 'eslint-plugin-vue'
 import tsPlugin from '@typescript-eslint/eslint-plugin'
 import prettierConfig from 'eslint-config-prettier'
+import vuePlugin from 'eslint-plugin-vue'
 
 export default [
   {
@@ -31,7 +31,8 @@ export default [
     rules: {
       ...vuePlugin.configs.essential.rules,
       ...tsPlugin.configs.recommended.rules,
-      'vue/multi-word-component-names': 'off'
+      'vue/multi-word-component-names': 'off',
+      '@typescript-eslint/no-explicit-any': 'off',
     }
   },
   {

@@ -2,8 +2,10 @@ import App from '@/App.vue'
 import router from '@/router'
 import { setupStore } from '@/stores'
 import '@/styles/style.scss'
+import 'element-plus/theme-chalk/el-message.css'
 import 'virtual:svg-icons-register'
 import { createApp } from 'vue'
+import '~/mock'
 
 const app = createApp(App)
 
