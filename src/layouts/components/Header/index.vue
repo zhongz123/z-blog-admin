@@ -2,6 +2,7 @@
 import Avatar from './components/Avatar.vue'
 import Collapse from './components/Collapse.vue'
 import FullScreen from './components/FullScreen.vue'
+import Theme from './components/Theme.vue'
 </script>
 
 <template>
@@ -11,6 +12,7 @@ import FullScreen from './components/FullScreen.vue'
     </div>
     <div class="right-panel">
       <FullScreen />
+      <Theme />
       <Avatar />
     </div>
   </div>
