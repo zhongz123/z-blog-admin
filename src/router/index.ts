@@ -65,6 +65,8 @@ const router = createRouter({
   routes
 })
 
+// setPermissions(router)
+
 export { menusRoutes }
 
 export default router

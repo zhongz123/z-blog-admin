@@ -1,11 +1,17 @@
 import request from '@/utils/request'
 import type { LoginParams } from './type'
 
-export function loginApi(data: LoginParams): Promise<ResponseData> {
+export function fetchLoginApi(data: LoginParams): Promise<ResponseData> {
   return request({
-    url: '/api/login',
+    url: '/api/user/login',
     method: 'post',
     data
   })
 }
 
+export function fetchGetUserInfoApi(): Promise<ResponseData> {
+  return request({
+    url: '/api/user/info',
+    method: 'get'
+  })
+}

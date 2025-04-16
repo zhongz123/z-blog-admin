@@ -8,3 +8,14 @@ declare interface UseSettingsStoreType {
    */
   menuCollapse: boolean;
 }
+
+declare interface UseUserInfoType {
+  /**
+   * 用户信息
+   */
+  userInfo: any;
+  /**
+   * 用户token
+   */
+  token: string;
+}

@@ -28,7 +28,7 @@ service.interceptors.request.use(
 
 // 响应拦截器
 service.interceptors.response.use(
-  (response: AxiosResponse<ResponseData>) => {
+  (response: AxiosResponse) => {
     const res = response.data
     if (res.code !== 200) {
       ElMessage({
@@ -37,7 +37,7 @@ service.interceptors.response.use(
       })
       return Promise.reject(res.message || 'Error')
     }
-    return res.data
+    return res
   },
   error => {
     // 处理HTTP错误
@@ -74,4 +74,3 @@ function request<T = any>(config: AxiosRequestConfig): Promise<T> {
 
 // 导出其他需要的方法
 export default request
-

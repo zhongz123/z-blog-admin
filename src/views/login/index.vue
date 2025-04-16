@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { loginApi } from '@/api'
 import { useSettingsStore } from '@/stores/settings'
+import { useUserInfoStore } from '@/stores/userInfo'
 import { Lock, User } from '@element-plus/icons-vue'
 import { type FormInstance, type FormRules } from 'element-plus'
 import { useRouter } from 'vue-router'
@@ -32,13 +32,12 @@ const handleReset = () => {
 }
 
 const router = useRouter()
+const { userLogin } = useUserInfoStore()
 const handleLogin = async (formEl: FormInstance | undefined) => {
   if (!formEl) return
   await formEl.validate(async valid => {
     if (valid) {
-      await loginApi(formData.value).then(res => {
-        console.log(res)
-      })
+      userLogin(formData.value)
       router.push('/')
     }
   })
