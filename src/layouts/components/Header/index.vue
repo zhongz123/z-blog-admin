@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import Avatar from './components/Avatar.vue'
 import Collapse from './components/Collapse.vue'
+import FullScreen from './components/FullScreen.vue'
 </script>
 
 <template>
@@ -9,6 +10,7 @@ import Collapse from './components/Collapse.vue'
       <Collapse />
     </div>
     <div class="right-panel">
+      <FullScreen />
       <Avatar />
     </div>
   </div>
@@ -23,5 +25,11 @@ import Collapse from './components/Collapse.vue'
   align-items: center;
   justify-content: space-between;
   padding: 0 20px;
+
+  .right-panel {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
 }
 </style>

@@ -3,9 +3,8 @@ import { useUserInfoStore } from '../stores/userInfo'
 
 export const setPermissions = async (router: Router) => {
   router.beforeEach((to, from, next) => {
-    const { token } = useUserInfoStore()
+    const { token, getUserInfo } = useUserInfoStore()
     const hasToken = token
-    console.log('hasToken', token)
 
     if (!hasToken) {
       if (to.path === '/login') {
@@ -14,6 +13,7 @@ export const setPermissions = async (router: Router) => {
         next('/login')
       }
     } else {
+      getUserInfo()
       if (to.path === '/login') {
         next('/')
       } else {
