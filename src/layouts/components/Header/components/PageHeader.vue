@@ -29,4 +29,3 @@ const breadcrumbItems = computed(() => {
   margin-left: 10px;
 }
 </style>
-
