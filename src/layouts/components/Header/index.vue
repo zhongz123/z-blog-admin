@@ -2,6 +2,7 @@
 import Avatar from './components/Avatar.vue'
 import Collapse from './components/Collapse.vue'
 import FullScreen from './components/FullScreen.vue'
+import PageHeader from './components/PageHeader.vue'
 import Theme from './components/Theme.vue'
 </script>
 
@@ -9,10 +10,11 @@ import Theme from './components/Theme.vue'
   <div class="layout-header">
     <div class="left-panel">
       <Collapse />
+      <PageHeader />
     </div>
     <div class="right-panel">
-      <FullScreen />
       <Theme />
+      <FullScreen />
       <Avatar />
     </div>
   </div>
@@ -28,6 +30,7 @@ import Theme from './components/Theme.vue'
   justify-content: space-between;
   padding: 0 20px;
 
+  .left-panel,
   .right-panel {
     display: flex;
     align-items: center;

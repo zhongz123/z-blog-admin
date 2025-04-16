@@ -1,14 +1,19 @@
 <script setup lang="ts">
 import { Moon, Sunny } from '@element-plus/icons-vue'
+// import { useSettingsStore } from '~/src/stores/settings'
+
+// const { systemTheme } = toRefs(useSettingsStore())
 
 const isDark = useDark()
-const handleToggleDark = () => {
-  isDark.value = !isDark.value
-}
 </script>
 
 <template>
-  <el-button :icon="isDark ? Moon : Sunny" circle @click="handleToggleDark"></el-button>
+  <el-switch
+    v-model="isDark"
+    size="large"
+    :active-action-icon="Moon"
+    :inactive-action-icon="Sunny"
+  />
 </template>
 
 <style scoped lang="scss">

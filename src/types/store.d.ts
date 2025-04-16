@@ -2,7 +2,11 @@ declare interface UseSettingsStoreType {
   /**
    * 系统标题
    */
-  systemTitle:string
+  systemTitle: string
+  /**
+   * 系统主题
+   */
+  systemTheme: 'light' | 'dark';
   /**
    * 菜单是否折叠
    */
@@ -11,9 +15,12 @@ declare interface UseSettingsStoreType {
 
 declare interface UseUserInfoType {
   /**
-   * 用户信息
+   * 用户名
    */
-  username: string
+  username: string;
+  /**
+   * 用户头像
+   */
   avatar: string;
   /**
    * 用户token
