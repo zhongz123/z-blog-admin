@@ -37,7 +37,7 @@ const handleLogin = async (formEl: FormInstance | undefined) => {
   if (!formEl) return
   await formEl.validate(async valid => {
     if (valid) {
-      userLogin(formData.value)
+      await userLogin(formData.value)
       router.push('/')
     }
   })
@@ -90,10 +90,10 @@ const handleLogin = async (formEl: FormInstance | undefined) => {
 
 <style scoped lang="scss">
 .login-box {
-  width: 100%;
-  height: 100%;
+  width: 100vw;
+  height: 100vh;
   min-width: 1280px;
-  min-height: 680px;
+  min-height: 800px;
   background: linear-gradient(135deg, #f5f7fa 0%, #dde2e9 100%);
 
   .el-row {
@@ -109,7 +109,6 @@ const handleLogin = async (formEl: FormInstance | undefined) => {
     }
 
     .col-right {
-      height: 100%;
       display: flex;
       justify-content: center;
       align-items: center;

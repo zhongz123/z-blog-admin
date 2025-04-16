@@ -18,12 +18,15 @@ const { menuCollapse, systemTitle } = toRefs(useSettingsStore())
       class="el-menu-vertical-demo"
       :collapse="menuCollapse"
       router
+      :default-active="$route.path"
     >
       <template v-for="menu in menusRoutes" :key="menu.path">
         <!-- 多层级 -->
         <el-sub-menu :index="menu.path" v-if="menu.children">
           <template #title>
-            <zc-svg-icon :name="menu.meta?.icons" />
+            <el-icon>
+              <zc-svg-icon :name="menu.meta?.icons" />
+            </el-icon>
             <span>{{ menu.meta?.title }}</span>
           </template>
           <el-menu-item

@@ -20,7 +20,7 @@ Mock.mock('/api/user/login', 'post', options => {
 
 Mock.mock('/api/user/info', 'get', () => {
   const token = localStorage.getItem('token')
-  if (!token) {
+  if (!token || token !== 'abcd1234') {
     return {
       code: 500,
       message: 'token失效,请先登录'
@@ -30,7 +30,7 @@ Mock.mock('/api/user/info', 'get', () => {
       code: 200,
       message: '获取用户信息成功',
       data: {
-        name: 'admin',
+        username: 'admin',
         avatar: 'https://wpimg.wallstcn.com/f778738c-e4f8-4870-b634-56703b4acafe.gif',
         roles: ['admin']
       }

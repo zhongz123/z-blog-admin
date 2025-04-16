@@ -4,9 +4,20 @@
   box-sizing: border-box;
 }
 
+html {
+  body {
+    height: 100vh;
+    overflow: hidden;
+  }
+}
+
 #app {
-  width: 100%;
+  width: 100vw;
   height: 100vh;
+
+  &:not([class*='el-scrollbar']) {
+    transition: var(--el-transition);
+  }
 }
 
 .el-row {

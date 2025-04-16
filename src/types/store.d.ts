@@ -13,7 +13,8 @@ declare interface UseUserInfoType {
   /**
    * 用户信息
    */
-  userInfo: any;
+  username: string
+  avatar: string;
   /**
    * 用户token
    */

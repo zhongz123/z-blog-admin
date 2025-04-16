@@ -5,7 +5,8 @@ import { defineStore } from 'pinia'
 export const useUserInfoStore = defineStore('useUserInfo', {
   state: (): UseUserInfoType => ({
     // 用户信息
-    userInfo: {},
+    username: '',
+    avatar: '',
     // 用户token
     token: localStorage.getItem('token') || ''
   }),
@@ -21,8 +22,8 @@ export const useUserInfoStore = defineStore('useUserInfo', {
      * 设置用户信息
      */
     setUserInfo(userInfo: any) {
-      this.userInfo = userInfo
-      localStorage.setItem('userInfo', JSON.stringify(userInfo))
+      this.username = userInfo.username
+      this.avatar = userInfo.avatar
     },
     /**
      * 用户登录
@@ -56,6 +57,7 @@ export const useUserInfoStore = defineStore('useUserInfo', {
       this.setUserInfo({})
       localStorage.removeItem('token')
       localStorage.removeItem('userInfo')
+      ElMessage.success('退出成功')
     }
   }
 })

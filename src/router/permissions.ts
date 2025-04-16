@@ -5,14 +5,20 @@ export const setPermissions = async (router: Router) => {
   router.beforeEach((to, from, next) => {
     const { token } = useUserInfoStore()
     const hasToken = token
+    console.log('hasToken', token)
+
     if (!hasToken) {
       if (to.path === '/login') {
         next()
       } else {
         next('/login')
       }
-    } else if (to.path === '/login') {
-      next('/')
+    } else {
+      if (to.path === '/login') {
+        next('/')
+      } else {
+        next()
+      }
     }
   })
 }

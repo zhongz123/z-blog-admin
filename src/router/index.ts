@@ -1,5 +1,6 @@
 import Layout from '@/layouts/index.vue'
 import { createRouter, createWebHashHistory, RouteRecordRaw } from 'vue-router'
+import { setPermissions } from './permissions'
 
 const baseRoutes: Array<RouteRecordRaw> = [
   {
@@ -65,7 +66,7 @@ const router = createRouter({
   routes
 })
 
-// setPermissions(router)
+setPermissions(router)
 
 export { menusRoutes }
 
