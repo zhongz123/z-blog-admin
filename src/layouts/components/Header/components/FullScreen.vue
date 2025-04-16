@@ -17,4 +17,3 @@ const handleFullScreen = () => {
     <zc-svg-icon :name="zoom === 'zoomOut' ? 'zoom-out' : 'zoom-in'" />
   </el-button>
 </template>
-
