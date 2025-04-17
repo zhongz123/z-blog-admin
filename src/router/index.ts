@@ -57,6 +57,11 @@ const menusRoutes: Array<RouteRecordRaw> = [
         meta: { title: '表单', icons: 'component-form' }
       }
     ]
+  },
+  {
+    path: '/:pathMatch(.*)*',
+    name: 'NotFound',
+    component: () => import('@/views/error/notFound/index.vue')
   }
 ]
 

@@ -23,3 +23,19 @@ html {
 .el-row {
   margin: 0 !important;
 }
+
+/* zcnprogress-custom.scss */
+#nprogress .bar {
+  background: var(--el-color-primary) !important; // 自定义进度条颜色
+}
+
+#nprogress .peg {
+  box-shadow:
+    0 0 10px var(--el-color-primary),
+    0 0 5px var(--el-color-primary) !important; // 自定义进度条阴影
+}
+
+#nprogress .spinner-icon {
+  border-top-color: var(--el-color-primary) !important; // 自定义旋转图标颜色
+  border-left-color: var(--el-color-primary) !important; // 自定义旋转图标颜色
+}
