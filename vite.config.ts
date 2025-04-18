@@ -20,6 +20,7 @@ export default defineConfig({
       resolvers: [ElementPlusResolver()]
     }),
     Components({
+      dts: path.resolve(__dirname, './src/types/components.d.ts'),
       resolvers: [ElementPlusResolver()]
     }),
     createSvgIconsPlugin({
