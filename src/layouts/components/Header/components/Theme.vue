@@ -1,8 +1,5 @@
 <script setup lang="ts">
 import { Moon, Sunny } from '@element-plus/icons-vue'
-// import { useSettingsStore } from '~/src/stores/settings'
-
-// const { systemTheme } = toRefs(useSettingsStore())
 
 const isDark = useDark()
 </script>

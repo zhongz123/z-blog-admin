@@ -10,3 +10,4 @@ export const useSettingsStore = defineStore('settings', {
     menuCollapse: false
   })
 })
+

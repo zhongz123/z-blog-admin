@@ -1,6 +1,6 @@
+import { useUserInfoStore } from '@/stores/modules/userInfo'
 import ZcNprogress from 'nprogress'
 import { Router } from 'vue-router'
-import { useUserInfoStore } from '../stores/userInfo'
 
 export const setPermissions = async (router: Router) => {
   // 设置进度条的配置项

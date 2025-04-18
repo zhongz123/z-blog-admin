@@ -1,6 +1,6 @@
 <script setup lang="ts">
+import { useUserInfoStore } from '@/stores/modules/userInfo'
 import { useRouter } from 'vue-router'
-import { useUserInfoStore } from '~/src/stores/userInfo'
 
 const userInfoStore = useUserInfoStore()
 

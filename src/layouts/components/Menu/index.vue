@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { menusRoutes } from '@/router'
-import { useSettingsStore } from '@/stores/settings'
+import { useSettingsStore } from '@/stores/modules/settings'
 
 const { menuCollapse, systemTitle } = toRefs(useSettingsStore())
 </script>

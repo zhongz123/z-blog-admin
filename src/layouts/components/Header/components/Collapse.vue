@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useSettingsStore } from '@/stores/settings'
+import { useSettingsStore } from '@/stores/modules/settings'
 import { Expand, Fold } from '@element-plus/icons-vue'
 import { toRefs } from 'vue'
 

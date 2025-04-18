@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { useSettingsStore } from '@/stores/settings'
-import { useUserInfoStore } from '@/stores/userInfo'
+import { useSettingsStore } from '@/stores/modules/settings'
+import { useUserInfoStore } from '@/stores/modules/userInfo'
 import { Lock, User } from '@element-plus/icons-vue'
 import { type FormInstance, type FormRules } from 'element-plus'
 import { useRouter } from 'vue-router'
