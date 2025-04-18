@@ -1,7 +1,7 @@
 import App from '@/App.vue'
 import router from '@/router'
 import { setupStore } from '@/stores'
-import '@/styles/style.scss'
+import '@/styles/index.scss'
 import 'element-plus/theme-chalk/dark/css-vars.css'
 import 'element-plus/theme-chalk/el-message.css'
 import 'nprogress/nprogress.css'

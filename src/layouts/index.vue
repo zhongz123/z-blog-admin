@@ -39,6 +39,11 @@ import Menu from './components/Menu/index.vue'
       .el-header {
         padding: 0;
       }
+
+      .el-main {
+        background-color: var(--el-fill-color);
+        padding: var(--zc-padding-10);
+      }
     }
   }
 }
