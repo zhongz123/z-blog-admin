@@ -7,7 +7,7 @@ const { menuCollapse, systemTitle } = toRefs(useSettingsStore())
 
 <template>
   <div class="layout-menu">
-    <div class="system-title">
+    <div class="system-title" :class="{ collapsed: menuCollapse }">
       <zc-svg-icon name="logo" size="2em" />
       <div class="title" v-show="!menuCollapse">{{ systemTitle }}</div>
     </div>
@@ -22,11 +22,9 @@ const { menuCollapse, systemTitle } = toRefs(useSettingsStore())
     >
       <template v-for="menu in menusRoutes" :key="menu.path">
         <!-- 多层级 -->
-        <el-sub-menu :index="menu.path" v-if="menu.children">
+        <el-sub-menu :index="menu.path" v-if="menu.children && menu.children.length > 0">
           <template #title>
-            <el-icon>
-              <zc-svg-icon :name="menu.meta?.icons" />
-            </el-icon>
+            <zc-svg-icon :name="menu.meta?.icons" />
             <span>{{ menu.meta?.title }}</span>
           </template>
           <el-menu-item
@@ -35,9 +33,15 @@ const { menuCollapse, systemTitle } = toRefs(useSettingsStore())
             :index="childMenu.path"
           >
             <zc-svg-icon :name="childMenu.meta?.icons" />
-            {{ childMenu.meta?.title }}
+            <span>{{ childMenu.meta?.title }}</span>
           </el-menu-item>
         </el-sub-menu>
+
+        <!-- 单层级 -->
+        <el-menu-item v-else :index="menu.path">
+          <zc-svg-icon :name="menu.meta?.icons" />
+          <span>{{ menu.meta?.title }}</span>
+        </el-menu-item>
       </template>
     </el-menu>
   </div>
@@ -51,7 +55,7 @@ const { menuCollapse, systemTitle } = toRefs(useSettingsStore())
 
 .layout-menu {
   height: 100%;
-  // border-right: 1px solid var(--el-menu-border-color);
+  box-sizing: border-box;
 
   .system-title {
     height: 60px;
@@ -59,16 +63,27 @@ const { menuCollapse, systemTitle } = toRefs(useSettingsStore())
     justify-content: center;
     align-items: center;
     gap: 5px;
+    max-width: 200px;
+    overflow: hidden;
+    transition: all 0.3s;
+
+    &.collapsed {
+      padding: 0 10px;
+    }
 
     .title {
       font-size: 22px;
       font-weight: bold;
+      white-space: nowrap;
+      transition: opacity 0.3s;
     }
   }
 
   .el-menu {
     height: calc(100% - 60px);
-    border-right: none;
+    border: none;
+    overflow-y: auto;
+    overflow-x: hidden;
 
     :deep(.el-sub-menu__title) {
       gap: 8px;
@@ -80,7 +95,8 @@ const { menuCollapse, systemTitle } = toRefs(useSettingsStore())
 
     .el-menu-item.is-active {
       background-color: var(--el-menu-hover-bg-color);
-      color: var(--el-menu-text-color);
+      color: var(--el-color-primary);
+      font-weight: bold;
     }
   }
 }

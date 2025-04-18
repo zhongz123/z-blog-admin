@@ -5,11 +5,11 @@ import Menu from './components/Menu/index.vue'
 
 <template>
   <div class="common-layout">
-    <el-container>
-      <el-Menu>
+    <el-container class="outer-layer-container">
+      <el-aside>
         <Menu />
-      </el-Menu>
-      <el-container>
+      </el-aside>
+      <el-container class="inner-layer-container">
         <el-header>
           <Header />
         </el-header>
@@ -21,17 +21,24 @@ import Menu from './components/Menu/index.vue'
 
 <style scoped lang="scss">
 .common-layout {
-  height: 100vh;
+  height: 100%;
 
-  .el-container {
+  .outer-layer-container {
     height: 100%;
 
-    .el-Menu {
+    .el-aside {
+      height: 100%;
       width: auto;
+      border-right: 1px solid var(--el-border-color-light);
+      overflow: hidden;
     }
 
-    .el-header {
-      padding: 0;
+    .inner-layer-container {
+      height: 100%;
+
+      .el-header {
+        padding: 0;
+      }
     }
   }
 }
