@@ -20,14 +20,18 @@ defineOptions({
 </template>
 
 <style scoped lang="scss">
-.el-header {
-  display: flex;
-  justify-content: space-between;
-}
+.common-layout {
+  height: 100%;
 
-.el-main {
-  height: calc(100vh - 60px);
-  background-color: var(--el-fill-color);
-  padding: var(--zc-padding-10);
+  .el-header {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .el-main {
+    height: calc(100vh - var(--zc-nav-height));
+    background-color: var(--el-fill-color);
+    padding: var(--zc-padding-10);
+  }
 }
 </style>

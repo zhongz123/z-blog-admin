@@ -2,6 +2,7 @@
 import { useSettingsStore } from '@/stores/modules/settings'
 import type { DrawerProps } from 'element-plus'
 import { storeToRefs } from 'pinia'
+import Theme from '../Header/components/Theme.vue'
 
 defineOptions({
   name: 'Drawer'
@@ -52,6 +53,10 @@ const confirmClick = () => {
           <zc-svg-icon :name="item.icon" size="80px" />
         </div>
       </div>
+      <div class="setting-row">
+        <div class="row-title">暗黑模式</div>
+        <Theme />
+      </div>
     </el-scrollbar>
     <template #footer>
       <div style="flex: auto">
@@ -64,7 +69,7 @@ const confirmClick = () => {
 
 <style lang="scss">
 .setting-drawer {
-  width: 400px !important;
+  width: 300px !important;
 }
 
 .setting-drawer-header {

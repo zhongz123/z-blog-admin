@@ -103,7 +103,7 @@ const { menuCollapse, systemTitle } = toRefs(useSettingsStore())
     }
 
     .el-menu-item.is-active {
-      background-color: var(--el-menu-hover-bg-color);
+      background-color: var(--el-fill-color-darker);
       color: var(--el-color-primary);
       font-weight: bold;
     }
@@ -113,7 +113,7 @@ const { menuCollapse, systemTitle } = toRefs(useSettingsStore())
 .layout-menu-horizontal {
   display: flex;
   align-items: center;
-  height: 60px;
+  height: var(--zc-nav-height);
 
   .system-title {
     height: 100%;

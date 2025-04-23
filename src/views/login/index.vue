@@ -132,7 +132,6 @@ const handleLogin = async (formEl: FormInstance | undefined) => {
           align-items: center;
           justify-content: center;
           gap: 15px;
-          color: var(--el-color-primary);
           letter-spacing: 1px;
         }
 

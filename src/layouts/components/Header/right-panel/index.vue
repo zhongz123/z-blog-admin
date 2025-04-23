@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import Avatar from '../components/Avatar.vue'
+import ColorPicker from '../components/ColorPicker.vue'
 import FullScreen from '../components/FullScreen.vue'
 import Setting from '../components/Setting.vue'
 import Theme from '../components/Theme.vue'
@@ -12,6 +13,7 @@ defineOptions({
 <template>
   <div class="right-panel">
     <Theme />
+    <ColorPicker />
     <FullScreen />
     <Setting />
     <Avatar />
@@ -22,6 +24,7 @@ defineOptions({
 .right-panel {
   display: flex;
   align-items: center;
+  height: 100%;
   gap: 5px;
 }
 </style>
