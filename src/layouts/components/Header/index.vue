@@ -1,22 +1,12 @@
 <script setup lang="ts">
-import Avatar from './components/Avatar.vue'
-import Collapse from './components/Collapse.vue'
-import FullScreen from './components/FullScreen.vue'
-import PageHeader from './components/PageHeader.vue'
-import Theme from './components/Theme.vue'
+import LeftPanel from './left-panel/index.vue'
+import RightPanel from './right-panel/index.vue'
 </script>
 
 <template>
   <div class="layout-header">
-    <div class="left-panel">
-      <Collapse />
-      <PageHeader />
-    </div>
-    <div class="right-panel">
-      <Theme />
-      <FullScreen />
-      <Avatar />
-    </div>
+    <LeftPanel />
+    <RightPanel />
   </div>
 </template>
 
@@ -29,12 +19,5 @@ import Theme from './components/Theme.vue'
   align-items: center;
   justify-content: space-between;
   padding: 0 20px;
-
-  .left-panel,
-  .right-panel {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-  }
 }
 </style>

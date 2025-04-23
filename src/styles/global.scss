@@ -1,6 +1,13 @@
 :root {
+  --zc-base-font-size: 14px;
+  --zc-base-text-color: var(--el-text-color-primary);
+
   --zc-margin: 10px;
   --zc-padding-10: 10px;
   --zc-padding-20: 20px;
+
   --zc-box-shodow-lighter: 0 0 5px rgba(0, 0, 0, 0.1);
+
+  /* 顶部导航栏高度 */
+  --zc-nav-height: 60px;
 }

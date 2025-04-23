@@ -8,9 +8,17 @@ declare interface UseSettingsStoreType {
    */
   systemTheme: 'light' | 'dark';
   /**
+   * 系统布局
+   */
+  systemLayout: 'verticalLayout' | 'horizontalLayout';
+  /**
    * 菜单是否折叠
    */
   menuCollapse: boolean;
+  /**
+   * 设置栏是否弹出
+   */
+  settingDrawer: boolean;
 }
 
 declare interface UseUserInfoType {

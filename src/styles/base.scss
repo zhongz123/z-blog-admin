@@ -9,6 +9,8 @@ html {
   body {
     height: 100vh;
     overflow: hidden;
+    font-size: var(--zc-base-font-size);
+    color: var(--zc-base-text-color);
   }
 }
 

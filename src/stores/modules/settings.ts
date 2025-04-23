@@ -6,7 +6,11 @@ export const useSettingsStore = defineStore('settings', {
     systemTitle: 'ZC-Admin',
     // 系统主题
     systemTheme: 'light',
+    // 系统布局
+    systemLayout: 'verticalLayout',
     // 菜单是否折叠
-    menuCollapse: false
+    menuCollapse: false,
+    // 设置栏是否弹出
+    settingDrawer: false
   })
 })
