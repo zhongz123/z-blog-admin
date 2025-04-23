@@ -15,7 +15,7 @@ const { menuCollapse, systemTitle } = toRefs(useSettingsStore())
 
 <template>
   <div :class="props.mode === 'vertical' ? 'layout-menu-vertical' : 'layout-menu-horizontal'">
-    <div class="system-title" :class="{ collapsed: menuCollapse }">
+    <div class="system-title" :class="{ collapsed: menuCollapse }" @click="$router.push('/')">
       <zc-svg-icon name="logo" size="2em" />
       <div class="title" v-show="!menuCollapse">{{ systemTitle }}</div>
     </div>
@@ -70,6 +70,7 @@ const { menuCollapse, systemTitle } = toRefs(useSettingsStore())
     max-width: 200px;
     overflow: hidden;
     transition: all 0.3s;
+    cursor: pointer;
 
     &.collapsed {
       padding: 0 10px;
