@@ -23,4 +23,3 @@ const handleSetting = () => {
   margin-left: 0px;
 }
 </style>
-

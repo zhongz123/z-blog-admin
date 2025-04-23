@@ -26,4 +26,3 @@ const LayoutMenu = {
   width: 100%;
 }
 </style>
-
