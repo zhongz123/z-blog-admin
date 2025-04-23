@@ -27,4 +27,3 @@ const colorChange = (color: any) => {
 </template>
 
 <style scoped></style>
-
