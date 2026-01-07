@@ -1,9 +1,14 @@
 <script setup lang="ts">
+import { storeToRefs } from 'pinia'
+import { useSettingsStore } from '@/stores/modules/settings'
+
+const settingsStore = useSettingsStore()
+const { systemThemeColor } = storeToRefs(settingsStore)
+
 defineOptions({
   name: 'ColorPicker'
 })
 
-const color = ref<string>('#1e90ff')
 const predefineColors = ref<string[]>([
   '#1e90ff',
   '#4e6ef2',
@@ -16,14 +21,10 @@ const predefineColors = ref<string[]>([
   '#7b40f2',
   '#f01414'
 ])
-
-const colorChange = (color: any) => {
-  document.documentElement.style.setProperty('--el-color-primary', color)
-}
 </script>
 
 <template>
-  <el-color-picker v-model="color" :predefine="predefineColors" @change="colorChange" />
+  <el-color-picker v-model="systemThemeColor" :predefine="predefineColors" />
 </template>
 
 <style scoped></style>

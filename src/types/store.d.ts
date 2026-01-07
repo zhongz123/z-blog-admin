@@ -19,6 +19,10 @@ declare interface UseSettingsStoreType {
    * 设置栏是否弹出
    */
   settingDrawer: boolean;
+  /**
+   * 系统主题颜色
+   */
+  systemThemeColor: string;
 }
 
 declare interface UseUserInfoType {
