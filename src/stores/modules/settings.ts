@@ -3,7 +3,7 @@ import { defineStore } from 'pinia'
 export const useSettingsStore = defineStore('settings', {
   state: (): UseSettingsStoreType => ({
     // 系统标题
-    systemTitle: 'ZC-Admin',
+    systemTitle: 'Z-Blog-Admin',
     // 系统主题
     systemTheme: 'light',
     // 系统布局
