@@ -15,7 +15,7 @@ const handleSetting = () => {
 </script>
 
 <template>
-  <el-button :icon="Setting" circle @click="handleSetting" />
+  <el-button size="small" :icon="Setting" circle @click="handleSetting" />
 </template>
 
 <style lang="scss" scoped>

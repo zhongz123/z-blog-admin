@@ -7,7 +7,6 @@ const isDark = useDark()
 <template>
   <el-switch
     v-model="isDark"
-    size="large"
     :active-action-icon="Moon"
     :inactive-action-icon="Sunny"
   />

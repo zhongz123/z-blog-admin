@@ -14,15 +14,20 @@ const { menuCollapse, systemTitle } = toRefs(useSettingsStore())
 </script>
 
 <template>
-  <div :class="props.mode === 'vertical' ? 'layout-menu-vertical' : 'layout-menu-horizontal'">
-    <div class="system-title" :class="{ collapsed: menuCollapse }" @click="$router.push('/')">
+  <div
+    :class="[
+      props.mode === 'vertical' ? 'layout-menu-vertical' : 'layout-menu-horizontal',
+      { collapsed: menuCollapse }
+    ]"
+  >
+    <div class="system-title" @click="$router.push('/')">
       <zc-svg-icon name="logo" size="2em" />
-      <div class="title" v-show="!menuCollapse">{{ systemTitle }}</div>
+      <div class="title">{{ systemTitle }}</div>
     </div>
 
     <el-menu
       unique-opened
-      collapse-transition
+      :collapse-transition="false"
       class="el-menu-vertical-demo"
       :collapse="menuCollapse"
       router
@@ -60,32 +65,43 @@ const { menuCollapse, systemTitle } = toRefs(useSettingsStore())
 .layout-menu-vertical {
   height: 100%;
   box-sizing: border-box;
+  width: 220px;
+  transition: width 0.3s cubic-bezier(0.2, 0, 0, 1);
+
+  &.collapsed {
+    width: 65px;
+  }
 
   .system-title {
     height: 60px;
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 5px;
-    max-width: 200px;
+    gap: 10px;
+    width: 100%;
     overflow: hidden;
     transition: all 0.3s;
     cursor: pointer;
 
-    &.collapsed {
-      padding: 0 10px;
-    }
-
     .title {
-      font-size: 22px;
+      font-size: 20px;
       font-weight: bold;
       white-space: nowrap;
-      transition: opacity 0.3s;
+      transition: all 0.2s;
+      opacity: 1;
+      transform: translateX(0);
     }
   }
 
+  &.collapsed .system-title .title {
+    opacity: 0;
+    transform: translateX(10px);
+    width: 0;
+    display: none; // Ensure it doesn't take space if needed, but width 0 handles it
+  }
+
   .el-menu-vertical-demo:not(.el-menu--collapse) {
-    width: 200px;
+    width: 100%;
     min-height: 600px;
   }
 
@@ -94,6 +110,7 @@ const { menuCollapse, systemTitle } = toRefs(useSettingsStore())
     border: none;
     overflow-y: auto;
     overflow-x: hidden;
+    width: 100%;
 
     :deep(.el-sub-menu__title) {
       gap: 8px;

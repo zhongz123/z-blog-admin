@@ -24,7 +24,7 @@ const predefineColors = ref<string[]>([
 </script>
 
 <template>
-  <el-color-picker v-model="systemThemeColor" :predefine="predefineColors" />
+  <el-color-picker size="small" v-model="systemThemeColor" :predefine="predefineColors" />
 </template>
 
 <style scoped></style>

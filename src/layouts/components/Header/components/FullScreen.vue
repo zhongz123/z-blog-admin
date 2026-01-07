@@ -13,7 +13,7 @@ const handleFullScreen = () => {
 </script>
 
 <template>
-  <el-button circle @click="handleFullScreen">
+  <el-button size="small" circle @click="handleFullScreen">
     <zc-svg-icon :name="zoom === 'zoomOut' ? 'zoom-out' : 'zoom-in'" />
   </el-button>
 </template>
